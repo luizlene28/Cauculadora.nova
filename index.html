@@ -555,14 +555,17 @@
             function inputOperator(op) {
                 if (currentInput === 'Erro') return;
 
-                // Se acabou de dar igual e quer continuar calculando com o número gigante anterior
-                if (shouldResetScreen && lastResult !== null) {
-                    currentExpression = formatNumber(lastResult, 'normal') + ' ';
-                    shouldResetScreen = false;
-                }
-                
                 const ops = { add: '+', subtract: '−', multiply: '×', divide: '÷', percent: '%' };
                 const opSymbol = ops[op] || op;
+
+                // CORREÇÃO: Evita colagem duplicada limpando o input ao encadear operações após o "="
+                if (shouldResetScreen && lastResult !== null) {
+                    currentExpression = lastResult.toString() + ' ' + opSymbol + ' ';
+                    currentInput = '0';
+                    shouldResetScreen = false;
+                    updateDisplay();
+                    return;
+                }
                 
                 if (currentExpression.trim().endsWith(')') && op !== 'percent') {
                     currentExpression += ' ' + opSymbol + ' ';
@@ -572,7 +575,8 @@
                     updateDisplay();
                     return;
                 } else {
-                    currentExpression += currentInput + ' ' + opSymbol + ' ';
+                    let cleanInput = sanitizeToPowerOfJS(currentInput);
+                    currentExpression += cleanInput + ' ' + opSymbol + ' ';
                 }
                 shouldResetScreen = true;
                 updateDisplay();
@@ -580,28 +584,29 @@
 
             function calculate() {
                 try {
-                    let expression = (currentExpression + currentInput)
+                    let expression = (currentExpression + ' ' + currentInput)
                         .replace(/×/g, '*')
                         .replace(/÷/g, '/')
                         .replace(/−/g, '-')
                         .replace(/%/g, '/100');
 
-                    // Regex inteligente para normalizar os números mantendo e+ intacto
-                    expression = expression.replace(/[0-9.,]+(e\+[0-9]+)?/gi, function(match) {
+                    // Regex inteligente para normalizar os números mantendo e+ intacto sem quebrar o eval
+                    expression = expression.replace(/[0-9.,]+(e[+-]?[0-9]+)?/gi, function(match) {
                         return sanitizeToPowerOfJS(match);
                     });
+
+                    expression = expression.trim();
+                    if (/[+\-*/]$/.test(expression)) {
+                        expression = expression.replace(/[+\-*/]$/, '');
+                    }
 
                     expression = expression.replace(/(\d+)\(/g, '$1*(');
                     expression = expression.replace(/\)\(/g, ')*(');
                     
-                    if (/[+\-*/]$/.test(expression.trim())) {
-                        expression = expression.trim().replace(/[+\-*/]$/, '');
-                    }
-
                     const result = eval(expression);
                     if (!isFinite(result) || isNaN(result)) throw new Error('Invalido');
                     
-                    currentInput = result.toString().replace('.', ',');
+                    currentInput = result.toString();
                     currentExpression = '';
                     lastResult = result;
                     shouldResetScreen = true;
@@ -664,7 +669,7 @@
                     case 'pow': result = Math.pow(num, 2); break;
                     case 'pow3': result = Math.pow(num, 3); break;
                     case 'factorial':
-                        if (num < 0 || !Number.isInteger(num) || num > 170) { // Trava para evitar estouro infinito
+                        if (num < 0 || !Number.isInteger(num) || num > 170) { 
                             currentInput = 'Erro';
                             updateDisplay();
                             return;
@@ -727,7 +732,6 @@
                 });
             });
 
-            // Teclado físico mapeado
             document.addEventListener('keydown', function(e) {
                 const key = e.key;
                 if (key >= '0' && key <= '9') inputNumber(key);
