@@ -42,7 +42,7 @@
             justify-content: center;
             background: var(--bg-deep);
             font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            padding: 10px;
+            padding: 12px;
             margin: 0;
             overflow-x: hidden;
             perspective: 1200px;
@@ -85,7 +85,7 @@
             max-width: 430px;
             background: var(--bg-calc);
             border-radius: 18px;
-            padding: 22px 18px 18px;
+            padding: 24px 18px 18px;
             box-shadow:
                 0 30px 50px rgba(0, 0, 0, 0.7),
                 0 0 0 3px var(--border-calc),
@@ -109,6 +109,7 @@
                 inset 0 -2px 0 rgba(0, 0, 0, 0.25);
         }
 
+        /* CONFIGURAÇÃO DO CUBO COM AS CORES DA CALCULADORA */
         .cube-wrapper {
             position: absolute;
             top: -18px;
@@ -117,11 +118,11 @@
             height: var(--cube-size);
             z-index: 10;
             perspective: 200px;
-            filter: drop-shadow(0 0 12px rgba(179, 71, 234, 0.7));
+            filter: drop-shadow(0 0 8px rgba(0, 0, 0, 0.6));
             cursor: pointer;
             transition: filter 0.3s;
         }
-        .cube-wrapper:hover { filter: drop-shadow(0 0 22px rgba(0, 229, 255, 0.9)); }
+        .cube-wrapper:hover { filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.6)); }
 
         .cube-inner {
             width: 100%;
@@ -142,38 +143,38 @@
             position: absolute;
             width: var(--cube-size);
             height: var(--cube-size);
-            border-radius: 7px;
+            border-radius: 6px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.65em;
-            font-weight: bold;
+            font-size: 0.6em;
+            font-weight: 800;
             color: #fff;
             text-align: center;
             backface-visibility: visible;
             border: 1.5px solid rgba(255, 255, 255, 0.25);
             line-height: 1.1;
-            letter-spacing: 0.5px;
-            text-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
-            box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.1);
+            letter-spacing: 0.3px;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
             user-select: none;
             overflow: hidden;
         }
-        .cube-face span { font-size: 0.75em; display: block; text-align: center; }
+        .cube-face span { font-size: 0.85em; display: block; text-align: center; }
 
-        .cf-front { background: linear-gradient(135deg, #b347ea, #7c3aed); transform: translateZ(var(--cube-half)); box-shadow: 0 0 14px rgba(179, 71, 234, 0.5), inset 0 0 10px rgba(255, 255, 255, 0.1); }
-        .cf-back { background: linear-gradient(135deg, #00e5ff, #0091ea); transform: rotateY(180deg) translateZ(var(--cube-half)); box-shadow: 0 0 14px rgba(0, 229, 255, 0.5), inset 0 0 10px rgba(255, 255, 255, 0.1); }
-        .cf-right { background: linear-gradient(135deg, #ff2d75, #c51162); transform: rotateY(90deg) translateZ(var(--cube-half)); box-shadow: 0 0 14px rgba(255, 45, 117, 0.5), inset 0 0 10px rgba(255, 255, 255, 0.1); }
-        .cf-left { background: linear-gradient(135deg, #39ff14, #00c853); transform: rotateY(-90deg) translateZ(var(--cube-half)); box-shadow: 0 0 14px rgba(57, 255, 20, 0.5), inset 0 0 10px rgba(255, 255, 255, 0.1); }
-        .cf-top { background: linear-gradient(135deg, #ff6d3a, #ff3d00); transform: rotateX(90deg) translateZ(var(--cube-half)); box-shadow: 0 0 14px rgba(255, 109, 58, 0.5), inset 0 0 10px rgba(255, 255, 255, 0.1); }
-        .cf-bottom { background: linear-gradient(135deg, #ffe600, #ffc400); transform: rotateX(-90deg) translateZ(var(--cube-half)); box-shadow: 0 0 14px rgba(255, 230, 0, 0.5), inset 0 0 10px rgba(255, 255, 255, 0.1); color: #1a1a1a; text-shadow: none; }
+        /* Cores baseadas nos botões reais da calculadora */
+        .cf-front { background: linear-gradient(135deg, #4f7aa6, #3b5f80); transform: translateZ(var(--cube-half)); } /* Azul dos Operadores */
+        .cf-back { background: linear-gradient(135deg, #d45a3a, #b84a2a); transform: rotateY(180deg) translateZ(var(--cube-half)); } /* Vermelho do Igual */
+        .cf-right { background: linear-gradient(135deg, #a84848, #8b3a3a); transform: rotateY(90deg) translateZ(var(--cube-half)); } /* Vermelho escuro do C */
+        .cf-left { background: linear-gradient(135deg, #e0c080, #c4a040); transform: rotateY(-90deg) translateZ(var(--cube-half)); color: #222 !important; text-shadow: none !important; } /* Dourado da Porcentagem */
+        .cf-top { background: linear-gradient(135deg, #e8eaef, #d5d8de); transform: rotateX(90deg) translateZ(var(--cube-half)); color: #1a1d22 !important; text-shadow: none !important; } /* Claro dos Números */
+        .cf-bottom { background: linear-gradient(135deg, #6e717a, #5a5d66); transform: rotateX(-90deg) translateZ(var(--cube-half)); } /* Cinza do Científica */
 
         .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            display: table;
+            width: 100%;
             margin-bottom: 16px;
-            padding: 8px 14px 8px 32px;
+            padding: 8px 10px 8px 34px;
             background: rgba(0, 0, 0, 0.2);
             border-radius: 10px;
             border: 1px solid rgba(0, 0, 0, 0.3);
@@ -183,29 +184,45 @@
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
         }
 
+        .brand-cell {
+            display: table-cell;
+            vertical-align: middle;
+            text-align: left;
+        }
+
         .brand-title {
             color: #d5d8de;
             font-weight: 800;
-            font-size: 1.05em;
-            letter-spacing: 1.5px;
+            font-size: 0.95em;
+            letter-spacing: 1px;
             text-transform: uppercase;
             font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
         }
 
-        .mode-selector { display: flex; gap: 6px; }
+        .mode-cell {
+            display: table-cell;
+            vertical-align: middle;
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .mode-selector {
+            display: inline-block;
+        }
 
         .mode-btn {
             background: #3a3d44;
             color: #aaa;
             border: 1px solid #2a2d33;
-            padding: 7px 12px;
+            padding: 6px 10px;
             border-radius: 6px;
             cursor: pointer;
-            font-size: 0.78em;
+            font-size: 0.75em;
             font-weight: 700;
             transition: all 0.15s ease;
-            white-space: nowrap;
-            letter-spacing: 0.5px;
+            display: inline-block;
+            margin-left: 4px;
+            letter-spacing: 0.3px;
             box-shadow: 0 3px 0 #2a2d33, 0 4px 8px rgba(0, 0, 0, 0.3);
             text-transform: uppercase;
         }
@@ -351,34 +368,50 @@
             box-shadow: 0 5px 0 #8a6565, 0 7px 10px rgba(0, 0, 0, 0.4);
         }
 
-        /* Responsividade básica */
         @media (max-width: 480px) {
-            :root { --cube-size: 32px; --cube-half: 16px; }
+            :root { --cube-size: 34px; --cube-half: 17px; }
             .calculator-container { padding: 18px 12px 14px; border-radius: 14px; }
+            .header { padding: 6px 6px 6px 28px; margin-bottom: 12px; }
+            .brand-title { font-size: 0.8em; letter-spacing: 0.5px; }
+            .mode-btn { padding: 5px 7px; font-size: 0.68em; margin-left: 2px; }
+            .format-btn { padding: 5px 4px; font-size: 0.65em; min-width: 42px; }
             button { padding: 11px 2px; font-size: 1em; box-shadow: 0 4px 0 #8a8d94; }
             .buttons-grid { gap: 6px; }
+            .scientific-panel.show { gap: 5px; margin-bottom: 10px; }
+            .scientific { font-size: 0.85em; padding: 10px 1px; }
             .result { font-size: 1.9em; }
+        }
+
+        @media (max-width: 360px) {
+            .brand-title { display: none; }
+            .header { padding-left: 24px; }
+            .mode-cell { text-align: center; display: block; width: 100%; }
+            .mode-btn { font-size: 0.65em; padding: 5px 8px; }
         }
     </style>
 </head>
 <body>
     <div class="calculator-container" id="calculatorContainer">
-        <div class="cube-wrapper" title="Detalhes Nexus Pro">
+        <div class="cube-wrapper" title="LC Severino">
             <div class="cube-inner">
-                <div class="cube-face cf-front">N<span>EXUS</span></div>
-                <div class="cube-face cf-back">⚡<span>PRO</span></div>
-                <div class="cube-face cf-right">fx<span>SCI</span></div>
-                <div class="cube-face cf-left">M<span>MEM</span></div>
-                <div class="cube-face cf-top">π<span>3.14</span></div>
-                <div class="cube-face cf-bottom">=<span>CALC</span></div>
+                <div class="cube-face cf-front">LC<span>SEV</span></div>
+                <div class="cube-face cf-back">LC<span>SEV</span></div>
+                <div class="cube-face cf-right">LC<span>SEV</span></div>
+                <div class="cube-face cf-left">LC<span>SEV</span></div>
+                <div class="cube-face cf-top">LC<span>SEV</span></div>
+                <div class="cube-face cf-bottom">LC<span>SEV</span></div>
             </div>
         </div>
 
         <div class="header">
-            <div class="brand-title">⚡LC_PRO</div>
-            <div class="mode-selector">
-                <button class="mode-btn active" id="basicMode">Básica</button>
-                <button class="mode-btn" id="scientificMode">Científica</button>
+            <div class="brand-cell">
+                <div class="brand-title">⚡LC_PRO</div>
+            </div>
+            <div class="mode-cell">
+                <div class="mode-selector">
+                    <button class="mode-btn active" id="basicMode">Básica</button>
+                    <button class="mode-btn" id="scientificMode">Científica</button>
+                </div>
             </div>
         </div>
 
@@ -468,23 +501,23 @@
                 resultEl.style.fontSize = fontSize;
             }
 
-            // Transforma strings formatadas de volta em strings numéricas limpas que o JavaScript entende
             function sanitizeToPowerOfJS(str) {
                 if (str === 'Erro' || str === '') return '0';
-                // Remove pontos de milhar, mas mantém a estrutura de notação científica intacta
-                let clean = str.replace(/\./g, '');
-                clean = clean.replace(/,/g, '.');
+                let clean = str.trim();
+                if (clean.includes('R$')) clean = clean.replace('R$', '').trim();
+                if (clean.includes('.') && clean.includes(',')) {
+                    clean = clean.replace(/\./g, '').replace(/,/g, '.');
+                } else if (clean.includes(',')) {
+                    clean = clean.replace(/,/g, '.');
+                }
                 return clean;
             }
 
             function formatNumber(num, format) {
                 if (isNaN(num) || !isFinite(num)) return 'Erro';
-                
-                // Se for um número absurdamente gigante, força o modo científico para não quebrar a tela
                 if (Math.abs(num) > 1e+15 && format !== 'scientific') {
                     return num.toExponential(4).replace('.', ',');
                 }
-
                 switch (format) {
                     case 'currency':
                         return 'R$ ' + num.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
@@ -493,11 +526,10 @@
                     case 'scientific':
                         return num.toExponential(4).replace('.', ',');
                     default:
-                        // Evita retornar pontos em formato científico nativo do JS
-                        if (num.toString().includes('e')) {
-                            return num.toString().replace('.', ',');
-                        }
-                        return Number(num).toString().replace('.', ',');
+                        if (num.toString().includes('e')) return num.toString().replace('.', ',');
+                        let parts = num.toString().split('.');
+                        if (parts[1]) return parts[0] + ',' + parts[1];
+                        return parts[0];
                 }
             }
 
@@ -506,7 +538,6 @@
                     resultEl.textContent = 'Erro';
                     resultEl.classList.add('error-display');
                 } else {
-                    // Trata números em notação científica para exibição amigável
                     let cleanInput = sanitizeToPowerOfJS(currentInput);
                     let num = parseFloat(cleanInput);
                     resultEl.textContent = formatNumber(num, currentFormat);
@@ -517,142 +548,87 @@
             }
 
             function clearAll() {
-                currentInput = '0';
-                currentExpression = '';
-                shouldResetScreen = false;
-                lastResult = null;
-                openParenthesis = 0;
-                resultEl.classList.remove('error-display');
+                currentInput = '0'; currentExpression = ''; shouldResetScreen = false;
+                lastResult = null; openParenthesis = 0; resultEl.classList.remove('error-display');
                 updateDisplay();
             }
 
             function inputNumber(num) {
                 if (shouldResetScreen || currentInput === 'Erro') {
-                    currentInput = num;
-                    shouldResetScreen = false;
+                    currentInput = num; shouldResetScreen = false;
                 } else {
-                    if (currentInput === '0' && num !== '0') {
-                        currentInput = num;
-                    } else if (currentInput === '0' && num === '0') {
-                        currentInput = '0';
-                    } else {
-                        currentInput += num;
-                    }
+                    if (currentInput === '0' && num !== '0') currentInput = num;
+                    else if (currentInput === '0' && num === '0') currentInput = '0';
+                    else currentInput += num;
                 }
                 updateDisplay();
             }
 
             function inputDecimal() {
-                if (shouldResetScreen) {
-                    currentInput = '0,';
-                    shouldResetScreen = false;
-                } else if (!currentInput.includes(',') && !currentInput.includes('.')) {
-                    currentInput += ',';
-                }
+                if (shouldResetScreen) { currentInput = '0,'; shouldResetScreen = false; }
+                else if (!currentInput.includes(',') && !currentInput.includes('.')) currentInput += ',';
                 updateDisplay();
             }
 
             function inputOperator(op) {
                 if (currentInput === 'Erro') return;
-
                 const ops = { add: '+', subtract: '−', multiply: '×', divide: '÷', percent: '%' };
                 const opSymbol = ops[op] || op;
 
-                // CORREÇÃO: Evita colagem duplicada limpando o input ao encadear operações após o "="
                 if (shouldResetScreen && lastResult !== null) {
-                    currentExpression = lastResult.toString() + ' ' + opSymbol + ' ';
-                    currentInput = '0';
-                    shouldResetScreen = false;
-                    updateDisplay();
-                    return;
+                    currentExpression = sanitizeToPowerOfJS(lastResult.toString()) + ' ' + opSymbol + ' ';
+                    currentInput = '0'; shouldResetScreen = false; updateDisplay(); return;
                 }
-                
                 if (currentExpression.trim().endsWith(')') && op !== 'percent') {
                     currentExpression += ' ' + opSymbol + ' ';
                 } else if (currentExpression.trim() === '' && currentInput === '0' && op === 'subtract') {
-                    currentInput = '-';
-                    shouldResetScreen = false;
-                    updateDisplay();
-                    return;
+                    currentInput = '-'; shouldResetScreen = false; updateDisplay(); return;
                 } else {
-                    let cleanInput = sanitizeToPowerOfJS(currentInput);
-                    currentExpression += cleanInput + ' ' + opSymbol + ' ';
+                    currentExpression += sanitizeToPowerOfJS(currentInput) + ' ' + opSymbol + ' ';
                 }
-                shouldResetScreen = true;
-                updateDisplay();
+                shouldResetScreen = true; updateDisplay();
             }
 
             function calculate() {
                 try {
-                    let expression = (currentExpression + ' ' + currentInput)
-                        .replace(/×/g, '*')
-                        .replace(/÷/g, '/')
-                        .replace(/−/g, '-')
-                        .replace(/%/g, '/100');
-
-                    // Regex inteligente para normalizar os números mantendo e+ intacto sem quebrar o eval
-                    expression = expression.replace(/[0-9.,]+(e[+-]?[0-9]+)?/gi, function(match) {
+                    let inputToEvaluate = currentExpression + ' ' + currentInput;
+                    let expression = inputToEvaluate.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-').replace(/%/g, '/100');
+                    expression = expression.replace(/[0-9.,R$\s]+/g, function(match) {
+                        if (/^[+\-*/\s()]+$/.test(match)) return match;
                         return sanitizeToPowerOfJS(match);
                     });
-
                     expression = expression.trim();
-                    if (/[+\-*/]$/.test(expression)) {
-                        expression = expression.replace(/[+\-*/]$/, '');
-                    }
-
-                    expression = expression.replace(/(\d+)\(/g, '$1*(');
-                    expression = expression.replace(/\)\(/g, ')*(');
+                    if (/[+\-*/]$/.test(expression)) expression = expression.replace(/[+\-*/]$/, '');
+                    expression = expression.replace(/(\d+)\(/g, '$1*(').replace(/\)\(/g, ')*(');
                     
                     const result = eval(expression);
                     if (!isFinite(result) || isNaN(result)) throw new Error('Invalido');
-                    
-                    currentInput = result.toString();
-                    currentExpression = '';
-                    lastResult = result;
-                    shouldResetScreen = true;
-                    openParenthesis = 0;
-                    updateDisplay();
+                    currentInput = result.toString(); currentExpression = ''; lastResult = result;
+                    shouldResetScreen = true; openParenthesis = 0; updateDisplay();
                 } catch (e) {
-                    currentInput = 'Erro';
-                    currentExpression = '';
-                    shouldResetScreen = true;
-                    updateDisplay();
+                    currentInput = 'Erro'; currentExpression = ''; shouldResetScreen = true; updateDisplay();
                 }
             }
 
             function handleBackspace() {
-                if (shouldResetScreen) {
-                    clearAll();
-                    return;
-                }
-                if (currentInput.length > 1) {
-                    currentInput = currentInput.slice(0, -1);
-                } else {
-                    currentInput = '0';
-                }
+                if (shouldResetScreen) { clearAll(); return; }
+                if (currentInput.length > 1) currentInput = currentInput.slice(0, -1);
+                else currentInput = '0';
                 updateDisplay();
             }
 
             function handleParenthesis() {
-                if (shouldResetScreen && lastResult !== null) {
-                    currentExpression = '';
-                    shouldResetScreen = false;
-                }
+                if (shouldResetScreen && lastResult !== null) { currentExpression = ''; shouldResetScreen = false; }
                 if (openParenthesis === 0 || /([+−×÷]$)/.test(currentExpression.trim()) || currentExpression.trim().endsWith('(')) {
                     if (!shouldResetScreen && currentInput !== '0' && currentInput !== '') {
-                        currentExpression += currentInput + ' × (';
-                    } else {
-                        currentExpression += '(';
-                    }
-                    openParenthesis++;
-                    currentInput = '';
+                        currentExpression += sanitizeToPowerOfJS(currentInput) + ' × (';
+                    } else currentExpression += '(';
+                    openParenthesis++; currentInput = '';
                 } else {
-                    currentExpression += currentInput + ')';
-                    openParenthesis = Math.max(0, openParenthesis - 1);
-                    currentInput = '';
+                    currentExpression += sanitizeToPowerOfJS(currentInput) + ')';
+                    openParenthesis = Math.max(0, openParenthesis - 1); currentInput = '';
                 }
-                shouldResetScreen = false;
-                updateDisplay();
+                shouldResetScreen = false; updateDisplay();
             }
 
             function scientificOperation(action) {
@@ -669,32 +645,19 @@
                     case 'pow': result = Math.pow(num, 2); break;
                     case 'pow3': result = Math.pow(num, 3); break;
                     case 'factorial':
-                        if (num < 0 || !Number.isInteger(num) || num > 170) { 
-                            currentInput = 'Erro';
-                            updateDisplay();
-                            return;
-                        }
-                        result = 1;
-                        for (let i = 2; i <= num; i++) result *= i;
-                        break;
+                        if (num < 0 || !Number.isInteger(num) || num > 170) { currentInput = 'Erro'; updateDisplay(); return; }
+                        result = 1; for (let i = 2; i <= num; i++) result *= i; break;
                     case 'pi': result = Math.PI; break;
                     default: return;
                 }
-                
-                if (!isFinite(result) || isNaN(result)) {
-                    currentInput = 'Erro';
-                } else {
-                    currentInput = result.toString().replace('.', ',');
-                    currentExpression = action + '(' + formatNumber(num, 'normal') + ') = ';
-                }
-                shouldResetScreen = true;
-                updateDisplay();
+                if (!isFinite(result) || isNaN(result)) currentInput = 'Erro';
+                else { currentInput = result.toString(); currentExpression = action + '(' + formatNumber(num, 'normal') + ') = '; }
+                shouldResetScreen = true; updateDisplay();
             }
 
             document.querySelectorAll('button').forEach(btn => {
                 btn.addEventListener('click', function() {
-                    const action = this.dataset.action;
-                    const value = this.dataset.value;
+                    const action = this.dataset.action; const value = this.dataset.value;
                     if (action === 'number') inputNumber(value);
                     else if (action === 'decimal') inputDecimal();
                     else if (action === 'clear') clearAll();
@@ -704,31 +667,23 @@
                     else if (['add', 'subtract', 'multiply', 'divide', 'percent'].includes(action)) inputOperator(action);
                     else if (action && scientificPanel.contains(this)) scientificOperation(action);
                 });
-
-                btn.addEventListener('touchstart', function(e) {
-                    e.preventDefault();
-                    this.click();
-                }, { passive: false });
+                btn.addEventListener('touchstart', function(e) { e.preventDefault(); this.click(); }, { passive: false });
             });
 
             document.getElementById('basicMode').addEventListener('click', function() {
-                scientificPanel.classList.remove('show');
-                this.classList.add('active');
+                scientificPanel.classList.remove('show'); this.classList.add('active');
                 document.getElementById('scientificMode').classList.remove('active');
             });
 
             document.getElementById('scientificMode').addEventListener('click', function() {
-                scientificPanel.classList.add('show');
-                this.classList.add('active');
+                scientificPanel.classList.add('show'); this.classList.add('active');
                 document.getElementById('basicMode').classList.remove('active');
             });
 
             document.querySelectorAll('.format-btn').forEach(btn => {
                 btn.addEventListener('click', function() {
                     document.querySelectorAll('.format-btn').forEach(b => b.classList.remove('active'));
-                    this.classList.add('active');
-                    currentFormat = this.dataset.format;
-                    updateDisplay();
+                    this.classList.add('active'); currentFormat = this.dataset.format; updateDisplay();
                 });
             });
 
@@ -757,9 +712,7 @@
                     calculatorContainer.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
                 });
             }
-
-            window.addEventListener('resize', () => { adjustResultFontSize(); detectTouch(); });
-            updateDisplay();
+            window.addEventListener('resize', () => { adjustResultFontSize(); detectTouch(); }); updateDisplay();
         })();
     </script>
 </body>
